@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ChevronLeft, Globe, Mail } from "lucide-react";
+import { ChevronLeft, Globe } from "lucide-react";
 import { LinkedinIcon } from "@/components/icons";
 import { PrintButton } from "@/components/print-button";
 import { CV } from "@/lib/cv";
-import { EMAIL, PHOTO_URL, SOCIAL_LINKS } from "@/lib/site";
+import { PHOTO_URL, SOCIAL_LINKS } from "@/lib/site";
 import { getI18n } from "@/lib/i18n/server";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -41,12 +41,6 @@ export default async function CvPage() {
 
           <CvAsideTitle>{c.contact}</CvAsideTitle>
           <ul className="space-y-2.5 text-[13px]">
-            <li className="flex items-center gap-2.5">
-              <Mail className="size-4 shrink-0 text-brand-2" />
-              <a href={`mailto:${EMAIL}`} className="break-all hover:underline">
-                {EMAIL}
-              </a>
-            </li>
             <li className="flex items-center gap-2.5">
               <LinkedinIcon className="size-4 shrink-0 text-brand-2" />
               <a href={SOCIAL_LINKS.linkedin} target="_blank" rel="noopener noreferrer" className="whitespace-nowrap text-[12px] hover:underline">

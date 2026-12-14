@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useI18n } from "./i18n-provider";
 import { format, type Dictionary } from "@/lib/i18n/dictionaries";
-import { EMAIL, SOCIAL_LINKS, SOCIAL_ORDER, type SocialId } from "@/lib/site";
+import { SAV_URL, SOCIAL_LINKS, SOCIAL_ORDER, type SocialId } from "@/lib/site";
 import { SocialIcon } from "./icons";
 import { ArrowUpRight, BookOpen, CornerDownLeft, FileText, Search, Ticket } from "lucide-react";
 
@@ -25,8 +25,8 @@ function navResults(t: Dictionary): Result[] {
   return [
     { key: "nav-cv", group: "Navigation", title: t.footer.cv, subtitle: t.cv.metaDescription, href: "/cv", score: 0 },
     { key: "nav-wiki", group: "Navigation", title: t.nav.wiki, subtitle: t.search.wikiSub, href: "/wiki", score: 0 },
-    { key: "nav-tickets", group: "Navigation", title: t.nav.tickets, subtitle: t.search.ticketsSub, href: "/tickets", score: 0 },
-    { key: "nav-new", group: "Navigation", title: t.search.newTicket, subtitle: t.search.newTicketSub, href: "/tickets/new", score: 0 },
+    { key: "nav-tickets", group: "Navigation", title: t.nav.tickets, subtitle: t.search.ticketsSub, href: SAV_URL, score: 0 },
+    { key: "nav-new", group: "Navigation", title: t.search.newTicket, subtitle: t.search.newTicketSub, href: `${SAV_URL}/new`, score: 0 },
   ];
 }
 
@@ -35,7 +35,7 @@ function navLinks(t: Dictionary): Result[] {
     key: `link-${id}`,
     group: "Links" as const,
     title: t.social[id],
-    subtitle: id === "email" ? EMAIL : SOCIAL_LINKS[id].replace(/^https?:\/\/(www\.)?/, ""),
+    subtitle: id === "email" ? t.home.socialDesc.email : SOCIAL_LINKS[id].replace(/^https?:\/\/(www\.)?/, ""),
     href: SOCIAL_LINKS[id],
     external: /^https?:/.test(SOCIAL_LINKS[id]),
     social: id,
@@ -186,7 +186,7 @@ export function CommandMenu() {
           {results.map((r, i) => {
             const header = r.group !== lastGroup ? r.group : null;
             lastGroup = r.group;
-            const Icon = r.group === "Wiki" ? FileText : r.href.startsWith("/tickets") ? Ticket : BookOpen;
+            const Icon = r.group === "Wiki" ? FileText : r.href.startsWith(SAV_URL) ? Ticket : BookOpen;
             return (
               <div key={r.key}>
                 {header && <p className="px-3 pb-1 pt-3 text-xs font-medium text-muted-foreground">{t.search.groups[header]}</p>}

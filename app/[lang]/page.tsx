@@ -22,7 +22,7 @@ import { TiltCard } from "@/components/tilt-card";
 import { Reveal } from "@/components/reveal";
 import { ContactForm } from "@/components/contact-form";
 import { getNavigation } from "@/lib/wiki";
-import { SOCIAL_LINKS, SOCIAL_ORDER, externalProps } from "@/lib/site";
+import { SAV_URL, SOCIAL_LINKS, SOCIAL_ORDER, externalProps } from "@/lib/site";
 import { format } from "@/lib/i18n/dictionaries";
 import { getI18n } from "@/lib/i18n/server";
 
@@ -211,7 +211,7 @@ export default async function HomePage() {
             </TiltCard>
           </Reveal>
           <Reveal delay={100}>
-            <TiltCard href="/tickets" className="h-full rounded-3xl border bg-card p-7">
+            <TiltCard href={SAV_URL} className="h-full rounded-3xl border bg-card p-7">
               <div className="tilt-pop-sm flex items-start gap-4">
                 <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-muted">
                   <Ticket className="size-5" />
@@ -257,7 +257,8 @@ export default async function HomePage() {
                 <h2 className="mt-2 text-3xl font-semibold tracking-tight text-balance sm:text-5xl">{h.contactTitle}</h2>
                 <p className="mt-4 max-w-lg text-lg text-muted-foreground">{h.contactText}</p>
                 <div className="mt-8 space-y-2">
-                  {SOCIAL_ORDER.map((id) => (
+                  {/* Pas d'entrée « e-mail » ici : le formulaire est juste à côté. */}
+                  {SOCIAL_ORDER.filter((id) => id !== "email").map((id) => (
                     <a
                       key={id}
                       href={SOCIAL_LINKS[id]}

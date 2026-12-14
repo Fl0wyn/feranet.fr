@@ -1,9 +1,7 @@
 // Liens et informations personnelles affichés sur le site.
 
-export const EMAIL = "contact+site@feranet.fr";
-
 export const SOCIAL_LINKS = {
-  // Toutes les enveloppes du site mènent au formulaire de contact (l'adresse reste visible sur le CV).
+  // Le formulaire est le seul moyen de contact : toutes les enveloppes du site y mènent, l'adresse n'est affichée nulle part.
   email: "/#contact",
   linkedin: "https://www.linkedin.com/in/florian-feramus/",
   github: "https://github.com/Fl0wyn",
@@ -19,6 +17,9 @@ export const externalProps = (href: string) =>
   /^https?:\/\//.test(href) ? { target: "_blank", rel: "noopener noreferrer" } : {};
 
 export const REPO_URL = "https://github.com/Fl0wyn/feranet.fr";
+
+// Espace support (SAV) : application à part, dépôt Fl0wyn/sav.feranet.fr.
+export const SAV_URL = "https://sav.feranet.fr";
 
 // Numéro SIRET affiché dans le pied de page (14 chiffres, sans espaces).
 export const SIRET = "94007583100013";

@@ -1,12 +1,12 @@
 # Feranet
 
-Florian's field notebook — Linux & Windows guides, instant search and a ticketing desk — built with **Next.js 16**, React 19, Tailwind CSS 4 and a React Three Fiber 3D hero.
+Florian's field notebook — Linux & Windows guides and instant search — built with **Next.js 16**, React 19, Tailwind CSS 4 and a React Three Fiber 3D hero.
 
 - **Landing page** — `/`, with a 3D hero ([`components/three`](components/three))
 - **Portfolio** — `/portfolio`, and a printable **CV** — `/cv` (content in [`lib/cv.ts`](lib/cv.ts))
-- **Personal links** — email, LinkedIn, GitHub and SIRET, set in [`lib/site.ts`](lib/site.ts)
+- **Personal links** — LinkedIn, GitHub and SIRET, set in [`lib/site.ts`](lib/site.ts). The contact form is the only way to reach me: the email address is never displayed
 - **Wiki** — `/wiki`, generated from the Markdown files in [`content/wiki`](content/wiki)
-- **Ticketing** — `/tickets`, a small help desk (list & kanban board, priorities, comments, activity log)
+- **Support space** — moved to its own app: <https://sav.feranet.fr> ([Fl0wyn/sav.feranet.fr](https://github.com/Fl0wyn/sav.feranet.fr)); `/tickets` redirects there
 
 ## Getting started
 
@@ -35,24 +35,14 @@ Add a Markdown file to `content/wiki/<section>/<slug>.md` (sections: `linux`, `w
 The first `# Heading` becomes the page title and the first paragraph its description. GitHub Flavored Markdown,
 syntax highlighting (Shiki) and `::: info` / `::: tip` / `::: warning` callouts are supported.
 
-## Ticketing configuration
-
-| Variable              | Description                                                                                   |
-| --------------------- | --------------------------------------------------------------------------------------------- |
-| `TICKETS_PASSWORD`    | Access password. **Required in production** (the desk stays locked without it). Optional in dev. |
-| `DATABASE_URL`        | libSQL URL. Defaults to `file:./data/tickets.db` (local SQLite file).                          |
-| `DATABASE_AUTH_TOKEN` | Auth token when using a remote [Turso](https://turso.tech) database.                           |
-
-Serverless hosts such as Vercel have a read-only file system: use a Turso database
-(`DATABASE_URL=libsql://…` + `DATABASE_AUTH_TOKEN`) in production. The schema is created automatically on first use.
-
 ## Contact form
 
-The contact form on the home page (`#contact`) creates a request in the support space for every message, so
-nothing is lost. To also receive each message by email, install the **Resend** integration from the Vercel
+The contact form on the home page (`#contact`) creates a request in the support space for every message, through
+its inbound API (`POST https://sav.feranet.fr/api/contact`, authenticated with the shared secret `SAV_INBOUND_TOKEN`;
+set `SAV_API_URL` to target a local copy). If the support space is unreachable, the email copy still goes out. To also receive each message by email, install the **Resend** integration from the Vercel
 Marketplace: it adds `RESEND_API_KEY` to the project (Vercel has no mail service of its own and recommends an HTTP
-API over SMTP). Optional: `CONTACT_TO` (recipient) and `CONTACT_FROM` (sender, once `feranet.fr` is verified in
-Resend) — see [`.env.example`](.env.example). Spam is filtered with a hidden honeypot field and a minimum fill time.
+API over SMTP). The recipient is set in `CONTACT_TO` (required for the email copy; the address is kept out of the code). Optional:
+`CONTACT_FROM` (sender, once `feranet.fr` is verified in Resend) — see [`.env.example`](.env.example). Spam is filtered with a hidden honeypot field and a minimum fill time.
 
 ## Scripts
 
