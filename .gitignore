@@ -26,3 +26,7 @@ pnpm-debug.log*
 
 # Vercel
 .vercel
+
+# Claude Code et fichiers d'agents (AGENTS.md est recréé par next dev)
+.claude/
+AGENTS.md
