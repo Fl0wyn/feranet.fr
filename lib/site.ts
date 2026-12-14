@@ -1,9 +1,7 @@
 // Liens et informations personnelles affichés sur le site.
 
-export const EMAIL = "contact+site@feranet.fr";
-
 export const SOCIAL_LINKS = {
-  // Toutes les enveloppes du site mènent au formulaire de contact (l'adresse reste visible sur le CV).
+  // Le formulaire est le seul moyen de contact : toutes les enveloppes du site y mènent, l'adresse n'est affichée nulle part.
   email: "/#contact",
   linkedin: "https://www.linkedin.com/in/florian-feramus/",
   github: "https://github.com/Fl0wyn",

@@ -257,7 +257,8 @@ export default async function HomePage() {
                 <h2 className="mt-2 text-3xl font-semibold tracking-tight text-balance sm:text-5xl">{h.contactTitle}</h2>
                 <p className="mt-4 max-w-lg text-lg text-muted-foreground">{h.contactText}</p>
                 <div className="mt-8 space-y-2">
-                  {SOCIAL_ORDER.map((id) => (
+                  {/* Pas d'entrée « e-mail » ici : le formulaire est juste à côté. */}
+                  {SOCIAL_ORDER.filter((id) => id !== "email").map((id) => (
                     <a
                       key={id}
                       href={SOCIAL_LINKS[id]}
