@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { Component, useEffect, useRef, useState } from "react";
-import { HOME_PHOTO_URL } from "@/lib/site";
+import { PHOTO_URL } from "@/lib/site";
 
 const HeroScene = dynamic(() => import("./hero-scene"), { ssr: false, loading: () => <Fallback /> });
 
@@ -13,7 +13,7 @@ function Fallback() {
       <div className="absolute size-72 rounded-full bg-gradient-to-br from-brand-1 to-brand-2 opacity-40 blur-3xl" />
       <div className="relative rounded-full bg-gradient-to-br from-brand-1 to-brand-2 p-1.5 shadow-2xl shadow-brand-1/30">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={HOME_PHOTO_URL} alt="" width={256} height={256} className="size-56 rounded-full object-cover sm:size-64" />
+        <img src={PHOTO_URL} alt="" width={256} height={256} className="size-56 rounded-full object-cover sm:size-64" />
       </div>
     </div>
   );

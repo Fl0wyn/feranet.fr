@@ -26,8 +26,5 @@ export const SIRET = "94007583100013";
 /** « 940 075 831 00013 » : SIREN (3 × 3 chiffres) puis NIC (5 chiffres). */
 export const formatSiret = (siret: string) => siret.replace(/^(\d{3})(\d{3})(\d{3})(\d{5})$/, "$1 $2 $3 $4");
 
-// Photo (extraite du CV) utilisée dans la scène 3D, le portfolio et le CV.
-export const PHOTO_URL = "/florian.jpg";
-
-// Photo de la scène 3D de l'accueil : la même que sur GitHub (CORS autorisé).
-export const HOME_PHOTO_URL = "https://avatars.githubusercontent.com/u/50771957?s=512&v=4";
+// Photo de profil GitHub (CORS autorisé) : scène 3D de l'accueil, portfolio et CV.
+export const PHOTO_URL = "https://avatars.githubusercontent.com/u/50771957?s=512&v=4";
