@@ -18,7 +18,7 @@ export const externalProps = (href: string) =>
 
 export const REPO_URL = "https://github.com/Fl0wyn/feranet.fr";
 
-// Espace client (ex-SAV) : application à part, dépôt Fl0wyn/sav.feranet.fr.
+// Espace client (ex-SAV) : application à part, dépôt Fl0wyn/client.feranet.fr.
 // L'ancienne adresse sav.feranet.fr redirige ses pages ici et sert encore son API.
 export const SAV_URL = "https://client.feranet.fr";
 
