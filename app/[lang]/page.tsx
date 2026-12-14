@@ -22,7 +22,7 @@ import { TiltCard } from "@/components/tilt-card";
 import { Reveal } from "@/components/reveal";
 import { ContactForm } from "@/components/contact-form";
 import { getNavigation } from "@/lib/wiki";
-import { SOCIAL_LINKS, SOCIAL_ORDER, externalProps } from "@/lib/site";
+import { SAV_URL, SOCIAL_LINKS, SOCIAL_ORDER, externalProps } from "@/lib/site";
 import { format } from "@/lib/i18n/dictionaries";
 import { getI18n } from "@/lib/i18n/server";
 
@@ -211,7 +211,7 @@ export default async function HomePage() {
             </TiltCard>
           </Reveal>
           <Reveal delay={100}>
-            <TiltCard href="/tickets" className="h-full rounded-3xl border bg-card p-7">
+            <TiltCard href={SAV_URL} className="h-full rounded-3xl border bg-card p-7">
               <div className="tilt-pop-sm flex items-start gap-4">
                 <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-muted">
                   <Ticket className="size-5" />

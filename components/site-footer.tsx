@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { GithubIcon, Logo, SocialIcon } from "./icons";
-import { REPO_URL, SIRET, SOCIAL_LINKS, SOCIAL_ORDER, externalProps, formatSiret } from "@/lib/site";
+import { REPO_URL, SAV_URL, SIRET, SOCIAL_LINKS, SOCIAL_ORDER, externalProps, formatSiret } from "@/lib/site";
 import { useI18n } from "./i18n-provider";
 
 export function SiteFooter() {
@@ -43,9 +43,9 @@ export function SiteFooter() {
           <Link href="/wiki" className="hover:text-foreground">
             {t.nav.wiki}
           </Link>
-          <Link href="/tickets" className="hover:text-foreground">
+          <a href={SAV_URL} className="hover:text-foreground">
             {t.nav.tickets}
-          </Link>
+          </a>
           <a
             href={REPO_URL}
             target="_blank"

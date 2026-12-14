@@ -20,6 +20,9 @@ export const externalProps = (href: string) =>
 
 export const REPO_URL = "https://github.com/Fl0wyn/feranet.fr";
 
+// Espace support (SAV) : application à part, dépôt Fl0wyn/sav.feranet.fr.
+export const SAV_URL = "https://sav.feranet.fr";
+
 // Numéro SIRET affiché dans le pied de page (14 chiffres, sans espaces).
 export const SIRET = "94007583100013";
 /** « 940 075 831 00013 » : SIREN (3 × 3 chiffres) puis NIC (5 chiffres). */

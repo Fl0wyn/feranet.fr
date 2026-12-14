@@ -1,31 +1,45 @@
 import "server-only";
-import { createTicket } from "./tickets";
-import { EMAIL } from "./site";
+import { EMAIL, SAV_URL } from "./site";
 
 export type ContactMessage = { name: string; email: string; subject: string; message: string };
 
 /**
  * Un message de contact :
- * 1. devient une demande dans l'espace support (rien n'est perdu, même sans e-mail configuré) ;
+ * 1. devient une demande dans l'espace support (sav.feranet.fr, application à part)
+ *    via son API d'entrée, protégée par le secret partagé SAV_INBOUND_TOKEN ;
  * 2. est envoyé par e-mail via Resend si RESEND_API_KEY est défini
  *    (ajouté automatiquement par l'intégration Resend du Vercel Marketplace).
+ * Il suffit que l'un des deux aboutisse : le message n'est pas perdu si le SAV est indisponible.
  */
 export async function deliverContactMessage(msg: ContactMessage) {
-  const title = msg.subject || `Message de ${msg.name}`;
-  const ticketId = await createTicket({
-    title: `✉️ ${title}`.slice(0, 160),
-    description: `${msg.message}\n\n— ${msg.name} <${msg.email}>`,
-    priority: "medium",
-    category: "other",
-    requester: msg.name,
-    assignee: "",
+  const ticketId = await createSavTicket(msg).catch((err) => {
+    console.error("[contact] Échec de la création de la demande dans le SAV :", err);
+    return null;
   });
 
   const mailed = await sendMail(msg, ticketId).catch((err) => {
     console.error("[contact] Échec de l'envoi de l'e-mail :", err);
     return false;
   });
+
+  if (ticketId === null && !mailed) throw new Error("Message ni enregistré dans le SAV ni envoyé par e-mail.");
   return { ticketId, mailed };
+}
+
+/** Crée la demande dans le SAV. SAV_API_URL permet de viser un SAV local en développement. */
+async function createSavTicket(msg: ContactMessage) {
+  const token = process.env.SAV_INBOUND_TOKEN;
+  if (!token) throw new Error("SAV_INBOUND_TOKEN n'est pas défini.");
+
+  const res = await fetch(process.env.SAV_API_URL || `${SAV_URL}/api/contact`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+    body: JSON.stringify(msg),
+    signal: AbortSignal.timeout(10_000),
+  });
+  if (!res.ok) throw new Error(`SAV ${res.status} : ${await res.text()}`);
+  const { id } = (await res.json()) as { id: number };
+  return id;
 }
 
 /**
@@ -40,10 +54,14 @@ function sender() {
 }
 
 /** Envoi par l'API HTTP de Resend (recommandé par Vercel plutôt que SMTP depuis une fonction). */
-async function sendMail(msg: ContactMessage, ticketId: number) {
+async function sendMail(msg: ContactMessage, ticketId: number | null) {
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) return false;
 
+  const footer =
+    ticketId === null
+      ? "La demande n'a pas pu être créée dans l'espace support."
+      : `Demande n°${ticketId} dans l'espace support : ${SAV_URL}/${ticketId}`;
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
@@ -52,7 +70,7 @@ async function sendMail(msg: ContactMessage, ticketId: number) {
       to: [process.env.CONTACT_TO || EMAIL],
       reply_to: msg.email,
       subject: `[feranet.fr] ${msg.subject || `Message de ${msg.name}`}`,
-      text: `${msg.message}\n\n— ${msg.name} <${msg.email}>\n\nDemande n°${ticketId} dans l'espace support.`,
+      text: `${msg.message}\n\n— ${msg.name} <${msg.email}>\n\n${footer}`,
     }),
     signal: AbortSignal.timeout(10_000),
   });
