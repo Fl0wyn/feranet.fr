@@ -6,11 +6,8 @@ import { TiltCard } from "@/components/tilt-card";
 import { SocialIcon } from "@/components/icons";
 import { ProjectsGrid } from "@/components/portfolio/projects-grid";
 import { CV, PROJECTS } from "@/lib/cv";
-import { PHOTO_URL, SOCIAL_LINKS, SOCIAL_ORDER, externalProps } from "@/lib/site";
+import { PHOTO_URL, SHOW_PROJECTS, SOCIAL_LINKS, SOCIAL_ORDER, externalProps } from "@/lib/site";
 import { getI18n } from "@/lib/i18n/server";
-
-// Section « Quelques réalisations » masquée pour le moment : repasser à true pour la réafficher.
-const SHOW_PROJECTS = false;
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getI18n();
