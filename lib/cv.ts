@@ -8,10 +8,10 @@ type L = Record<Locale, string>;
 export const CV = {
   name: "Florian Feramus",
   title: { en: "Linux SysAdmin & full-stack developer", fr: "Sysadmin Linux & développeur full stack" } as L,
-  yearsOfExperience: 10,
+  yearsOfExperience: 11,
   profile: {
-    en: "With 10 years of experience in IT, I specialise in systems administration and infrastructure management on Linux and Windows Server, with solid development skills. Passionate about technology, I'm proactive in solving problems and always keeping up with new tools to improve performance. I believe in teamwork to reach ambitious goals.",
-    fr: "Fort de 10 ans d'expérience en informatique, je suis spécialisé en administration systèmes et gestion d'infrastructures sous Linux et Windows Server, avec des compétences en développement. Passionné par les technologies, proactif dans la résolution de problèmes et constamment en veille technologique pour optimiser les performances, je privilégie le travail collaboratif pour atteindre des objectifs ambitieux.",
+    en: "With 11 years of experience in IT, I specialise in systems administration and infrastructure management on Linux and Windows Server, with solid development skills. Passionate about technology, I'm proactive in solving problems and always keeping up with new tools to improve performance. I believe in teamwork to reach ambitious goals.",
+    fr: "Fort de 11 ans d'expérience en informatique, je suis spécialisé en administration systèmes et gestion d'infrastructures sous Linux et Windows Server, avec des compétences en développement. Passionné par les technologies, proactif dans la résolution de problèmes et constamment en veille technologique pour optimiser les performances, je privilégie le travail collaboratif pour atteindre des objectifs ambitieux.",
   } as L,
   experience: [
     {
