@@ -4,7 +4,7 @@ Florian's field notebook — Linux & Windows guides and instant search — built
 
 - **Landing page** — `/`, with a 3D hero ([`components/three`](components/three))
 - **Portfolio** — `/portfolio`, and a printable **CV** — `/cv` (content in [`lib/cv.ts`](lib/cv.ts))
-- **Personal links** — email, LinkedIn, GitHub and SIRET, set in [`lib/site.ts`](lib/site.ts)
+- **Personal links** — LinkedIn, GitHub and SIRET, set in [`lib/site.ts`](lib/site.ts). The contact form is the only way to reach me: the email address is never displayed
 - **Wiki** — `/wiki`, generated from the Markdown files in [`content/wiki`](content/wiki)
 - **Support space** — moved to its own app: <https://sav.feranet.fr> ([Fl0wyn/sav.feranet.fr](https://github.com/Fl0wyn/sav.feranet.fr)); `/tickets` redirects there
 

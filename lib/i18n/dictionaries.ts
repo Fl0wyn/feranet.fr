@@ -27,7 +27,7 @@ const en = {
     language: "Passer en français",
   },
   footer: { license: "Released under the GPL-3.0 License", source: "Source", cv: "CV" },
-  social: { email: "Email", github: "GitHub", linkedin: "LinkedIn", portfolio: "Portfolio" },
+  social: { email: "Contact form", github: "GitHub", linkedin: "LinkedIn", portfolio: "Portfolio" },
   search: {
     placeholder: "Search the wiki, pages, links…",
     groups: { Navigation: "Navigation", Wiki: "Wiki", Links: "Links" },
@@ -98,10 +98,9 @@ const en = {
     },
     contactEyebrow: "Contact",
     contactTitle: "Have a project in mind?",
-    contactText: "Tell me about it — we'll find the right solution together. Fill in the form, or reach me by email or on LinkedIn.",
-    contactPrimary: "Send me an email",
+    contactText: "Tell me about it — we'll find the right solution together. Fill in the form and I'll get back to you quickly.",
     socialDesc: {
-      email: "contact+site@feranet.fr",
+      email: "Write to me in a few lines",
       github: "My open-source projects",
       linkedin: "My background and experience",
       portfolio: "My experience, skills and projects",
@@ -164,7 +163,7 @@ const en = {
       email: "This email address doesn't look valid.",
       message: "Your message is a bit short (10 characters minimum).",
       spam: "Something went wrong. Please wait a few seconds and try again.",
-      server: "The message couldn't be sent. Please try again, or write to me directly by email.",
+      server: "The message couldn't be sent. Please try again in a moment.",
     },
   },
   portfolio: {
@@ -234,7 +233,7 @@ const fr: Dictionary = {
     language: "Switch to English",
   },
   footer: { license: "Publié sous licence GPL-3.0", source: "Code source", cv: "CV" },
-  social: { email: "E-mail", github: "GitHub", linkedin: "LinkedIn", portfolio: "Portfolio" },
+  social: { email: "Formulaire de contact", github: "GitHub", linkedin: "LinkedIn", portfolio: "Portfolio" },
   search: {
     placeholder: "Rechercher dans le wiki, les pages, les liens…",
     groups: { Navigation: "Navigation", Wiki: "Wiki", Links: "Liens" },
@@ -305,10 +304,9 @@ const fr: Dictionary = {
     },
     contactEyebrow: "Contact",
     contactTitle: "Un projet en tête ?",
-    contactText: "Parlez-m'en — on trouvera ensemble la bonne solution. Remplissez le formulaire, ou joignez-moi par e-mail ou sur LinkedIn.",
-    contactPrimary: "M'écrire un e-mail",
+    contactText: "Parlez-m'en — on trouvera ensemble la bonne solution. Remplissez le formulaire, je vous réponds rapidement.",
     socialDesc: {
-      email: "contact+site@feranet.fr",
+      email: "Écrivez-moi en quelques lignes",
       github: "Mes projets open source",
       linkedin: "Mon parcours et mon expérience",
       portfolio: "Mon expérience, mes compétences et mes projets",
@@ -371,7 +369,7 @@ const fr: Dictionary = {
       email: "Cette adresse e-mail ne semble pas valide.",
       message: "Votre message est un peu court (10 caractères minimum).",
       spam: "Un souci est survenu. Patientez quelques secondes et réessayez.",
-      server: "Le message n'a pas pu être envoyé. Réessayez, ou écrivez-moi directement par e-mail.",
+      server: "Le message n'a pas pu être envoyé. Réessayez dans un instant.",
     },
   },
   portfolio: {

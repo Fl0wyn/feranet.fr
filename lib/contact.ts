@@ -1,5 +1,8 @@
 import "server-only";
-import { EMAIL, SAV_URL } from "./site";
+import { SAV_URL } from "./site";
+
+/** Destinataire des messages (côté serveur uniquement : l'adresse n'est affichée nulle part sur le site). */
+const CONTACT_INBOX = "contact+site@feranet.fr";
 
 export type ContactMessage = { name: string; email: string; subject: string; message: string };
 
@@ -67,7 +70,7 @@ async function sendMail(msg: ContactMessage, ticketId: number | null) {
     headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
     body: JSON.stringify({
       from: sender(),
-      to: [process.env.CONTACT_TO || EMAIL],
+      to: [process.env.CONTACT_TO || CONTACT_INBOX],
       reply_to: msg.email,
       subject: `[feranet.fr] ${msg.subject || `Message de ${msg.name}`}`,
       text: `${msg.message}\n\n— ${msg.name} <${msg.email}>\n\n${footer}`,

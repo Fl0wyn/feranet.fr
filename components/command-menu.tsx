@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useI18n } from "./i18n-provider";
 import { format, type Dictionary } from "@/lib/i18n/dictionaries";
-import { EMAIL, SAV_URL, SOCIAL_LINKS, SOCIAL_ORDER, type SocialId } from "@/lib/site";
+import { SAV_URL, SOCIAL_LINKS, SOCIAL_ORDER, type SocialId } from "@/lib/site";
 import { SocialIcon } from "./icons";
 import { ArrowUpRight, BookOpen, CornerDownLeft, FileText, Search, Ticket } from "lucide-react";
 
@@ -35,7 +35,7 @@ function navLinks(t: Dictionary): Result[] {
     key: `link-${id}`,
     group: "Links" as const,
     title: t.social[id],
-    subtitle: id === "email" ? EMAIL : SOCIAL_LINKS[id].replace(/^https?:\/\/(www\.)?/, ""),
+    subtitle: id === "email" ? t.home.socialDesc.email : SOCIAL_LINKS[id].replace(/^https?:\/\/(www\.)?/, ""),
     href: SOCIAL_LINKS[id],
     external: /^https?:/.test(SOCIAL_LINKS[id]),
     social: id,
