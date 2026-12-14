@@ -6,7 +6,7 @@ Florian's field notebook — Linux & Windows guides and instant search — built
 - **Portfolio** — `/portfolio`, and a printable **CV** — `/cv` (content in [`lib/cv.ts`](lib/cv.ts))
 - **Personal links** — LinkedIn, GitHub and SIRET, set in [`lib/site.ts`](lib/site.ts). The contact form is the only way to reach me: the email address is never displayed
 - **Wiki** — `/wiki`, generated from the Markdown files in [`content/wiki`](content/wiki)
-- **Client space** — its own app (incident tickets and projects): <https://client.feranet.fr> ([Fl0wyn/client.feranet.fr](https://github.com/Fl0wyn/client.feranet.fr)); `/tickets` redirects there, and so does the former address sav.feranet.fr
+- **Client space** — its own app (incident tickets and projects): <https://client.feranet.fr> ([Fl0wyn/client.feranet.fr](https://github.com/Fl0wyn/client.feranet.fr)); `/tickets` redirects there
 
 ## Getting started
 
