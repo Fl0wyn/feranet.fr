@@ -19,7 +19,10 @@ export const CV = {
       company: "Acs2i Services",
       contract: { en: "Permanent contract", fr: "CDI" } as L,
       period: { en: "2025 – present", fr: "2025 – aujourd'hui" } as L,
-      points: { en: [] as string[], fr: [] as string[] },
+      points: {
+        en: ["Security of servers and infrastructure.", "Monitoring of servers and services."],
+        fr: ["Sécurité des serveurs et de l'infrastructure.", "Monitoring des serveurs et des services."],
+      },
     },
     {
       role: { en: "Full-stack developer", fr: "Développeur full stack" } as L,
