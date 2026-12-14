@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Menu, Search, X } from "lucide-react";
 import { Logo, SocialIcon } from "./icons";
-import { SOCIAL_LINKS, SOCIAL_ORDER, externalProps } from "@/lib/site";
+import { SAV_URL, SOCIAL_LINKS, SOCIAL_ORDER, externalProps } from "@/lib/site";
 import { ThemeToggle } from "./theme-toggle";
 import { LanguageToggle } from "./language-toggle";
 import { openCommandMenu } from "./command-menu";
@@ -21,7 +21,7 @@ export function SiteHeader() {
     { href: "/#services", label: t.nav.services },
     { href: "/portfolio", label: t.nav.portfolio },
     { href: "/wiki", label: t.nav.wiki },
-    { href: "/tickets", label: t.nav.tickets },
+    { href: SAV_URL, label: t.nav.tickets },
   ];
 
   useEffect(() => setMobileOpen(false), [pathname]);

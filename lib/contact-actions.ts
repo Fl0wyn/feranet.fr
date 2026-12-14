@@ -1,6 +1,5 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
 import { deliverContactMessage } from "./contact";
 
 export type ContactErrorKey = "name" | "email" | "message" | "spam" | "server";
@@ -46,6 +45,5 @@ export async function sendContactAction(_prev: ContactState, fd: FormData): Prom
     console.error("[contact] Échec de l'enregistrement du message :", err);
     return { error: "server", values };
   }
-  revalidatePath("/[lang]/tickets", "layout");
   return { ok: true };
 }
