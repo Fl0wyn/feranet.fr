@@ -1,4 +1,5 @@
 import "server-only";
+import { contactMail } from "./contact-mail";
 import { SAV_URL } from "./site";
 
 export type ContactMessage = { name: string; email: string; subject: string; message: string };
@@ -63,10 +64,7 @@ async function sendMail(msg: ContactMessage, ticketId: number | null) {
     return false;
   }
 
-  const footer =
-    ticketId === null
-      ? "La demande n'a pas pu être créée dans l'espace support."
-      : `Demande n°${ticketId} dans l'espace support : ${SAV_URL}/${ticketId}`;
+  const { subject, text, html } = contactMail(msg, ticketId);
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
@@ -74,8 +72,10 @@ async function sendMail(msg: ContactMessage, ticketId: number | null) {
       from: sender(),
       to: [to],
       reply_to: msg.email,
-      subject: `[feranet.fr] ${msg.subject || `Message de ${msg.name}`}`,
-      text: `${msg.message}\n\n— ${msg.name} <${msg.email}>\n\n${footer}`,
+      subject,
+      // La version texte reste jointe : messageries sans HTML, aperçus et filtres anti-spam.
+      text,
+      html,
     }),
     signal: AbortSignal.timeout(10_000),
   });
