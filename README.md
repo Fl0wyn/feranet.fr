@@ -6,7 +6,7 @@ Florian's field notebook — Linux & Windows guides and instant search — built
 - **Portfolio** — `/portfolio`, and a printable **CV** — `/cv` (content in [`lib/cv.ts`](lib/cv.ts))
 - **Personal links** — LinkedIn, GitHub and SIRET, set in [`lib/site.ts`](lib/site.ts). The contact form is the only way to reach me: the email address is never displayed
 - **Wiki** — `/wiki`, generated from the Markdown files in [`content/wiki`](content/wiki)
-- **Support space** — moved to its own app: <https://sav.feranet.fr> ([Fl0wyn/sav.feranet.fr](https://github.com/Fl0wyn/sav.feranet.fr)); `/tickets` redirects there
+- **Client space** — its own app (incident tickets and projects): <https://client.feranet.fr> ([Fl0wyn/client.feranet.fr](https://github.com/Fl0wyn/client.feranet.fr)); `/tickets` redirects there, and so does the former address sav.feranet.fr
 
 ## Getting started
 
@@ -37,9 +37,9 @@ syntax highlighting (Shiki) and `::: info` / `::: tip` / `::: warning` callouts 
 
 ## Contact form
 
-The contact form on the home page (`#contact`) creates a request in the support space for every message, through
-its inbound API (`POST https://sav.feranet.fr/api/contact`, authenticated with the shared secret `SAV_INBOUND_TOKEN`;
-set `SAV_API_URL` to target a local copy). If the support space is unreachable, the email copy still goes out. To also receive each message by email (an HTML message in the site's colors, with a plain-text version and Reply / Open request buttons), install the **Resend** integration from the Vercel
+The contact form on the home page (`#contact`) creates a request in the client space for every message, through
+its inbound API (`POST https://client.feranet.fr/api/contact`, authenticated with the shared secret `SAV_INBOUND_TOKEN`;
+set `SAV_API_URL` to target a local copy). If the client space is unreachable, the email copy still goes out. To also receive each message by email (an HTML message in the site's colors, with a plain-text version and Reply / Open request buttons), install the **Resend** integration from the Vercel
 Marketplace: it adds `RESEND_API_KEY` to the project (Vercel has no mail service of its own and recommends an HTTP
 API over SMTP). The recipient is set in `CONTACT_TO` (required for the email copy; the address is kept out of the code). Optional:
 `CONTACT_FROM` (sender, once `feranet.fr` is verified in Resend) — see [`.env.example`](.env.example). Spam is filtered with a hidden honeypot field and a minimum fill time.

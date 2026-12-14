@@ -6,7 +6,7 @@ export type ContactMessage = { name: string; email: string; subject: string; mes
 
 /**
  * Un message de contact :
- * 1. devient une demande dans l'espace support (sav.feranet.fr, application à part)
+ * 1. devient une demande dans l'espace client (client.feranet.fr, application à part)
  *    via son API d'entrée, protégée par le secret partagé SAV_INBOUND_TOKEN ;
  * 2. est envoyé par e-mail via Resend si RESEND_API_KEY (ajouté par l'intégration Resend du
  *    Vercel Marketplace) et CONTACT_TO (destinataire, gardé hors du code public) sont définis.

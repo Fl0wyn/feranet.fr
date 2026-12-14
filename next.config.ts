@@ -13,9 +13,9 @@ const nextConfig: NextConfig = {
       // ignorent la casse, ici la règle bouclerait sur la nouvelle adresse elle-même.
       // La page Outils a été retirée.
       { source: "/tools", destination: "/", permanent: true },
-      // L'espace support (SAV) est désormais une application à part.
-      { source: "/tickets", destination: "https://sav.feranet.fr", permanent: true },
-      { source: "/tickets/:path*", destination: "https://sav.feranet.fr/:path*", permanent: true },
+      // L'espace client (ex-SAV) est une application à part.
+      { source: "/tickets", destination: "https://client.feranet.fr", permanent: true },
+      { source: "/tickets/:path*", destination: "https://client.feranet.fr/:path*", permanent: true },
     ];
   },
 };
