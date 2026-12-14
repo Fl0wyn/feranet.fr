@@ -15,10 +15,17 @@ export const CV = {
   } as L,
   experience: [
     {
+      role: { en: "Linux SysAdmin & full-stack developer", fr: "Sysadmin Linux & développeur full stack" } as L,
+      company: "Acs2i Services",
+      contract: { en: "Permanent contract", fr: "CDI" } as L,
+      period: { en: "2025 – present", fr: "2025 – aujourd'hui" } as L,
+      points: { en: [] as string[], fr: [] as string[] },
+    },
+    {
       role: { en: "Full-stack developer", fr: "Développeur full stack" } as L,
       company: "Acs2i Services",
       contract: { en: "Permanent contract", fr: "CDI" } as L,
-      period: "2022 – 2024",
+      period: { en: "2022 – 2024", fr: "2022 – 2024" } as L,
       points: {
         en: [
           "Built and maintained websites and web applications.",
@@ -36,7 +43,7 @@ export const CV = {
       role: { en: "Systems & network administrator", fr: "Administrateur systèmes et réseaux" } as L,
       company: "Acs2i Services",
       contract: { en: "Permanent contract", fr: "CDI" } as L,
-      period: "2017 – 2022",
+      period: { en: "2017 – 2022", fr: "2017 – 2022" } as L,
       points: {
         en: [
           "Managed the network infrastructure and servers.",
@@ -54,7 +61,7 @@ export const CV = {
       role: { en: "IT technician", fr: "Technicien informatique" } as L,
       company: "Acs2i Services",
       contract: { en: "Work-study", fr: "Alternance" } as L,
-      period: "2015 – 2017",
+      period: { en: "2015 – 2017", fr: "2015 – 2017" } as L,
       points: {
         en: [
           "Technical support and workstation maintenance.",

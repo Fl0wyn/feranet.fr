@@ -87,26 +87,28 @@ export default async function PortfolioPage() {
         <SectionTitle eyebrow={p.experienceEyebrow} title={p.experienceTitle} />
         <ol className="relative mt-14 space-y-8 border-l-2 border-brand/20 pl-8 sm:pl-10">
           {CV.experience.map((job, i) => (
-            <Reveal key={job.period} as="li" delay={i * 100} className="relative">
+            <Reveal key={job.period.en} as="li" delay={i * 100} className="relative">
               <span className="absolute -left-[45px] top-6 grid size-8 place-items-center rounded-full bg-gradient-to-br from-brand-1 to-brand-2 text-white shadow-lg shadow-brand-1/30 sm:-left-[53px]">
                 <Briefcase className="size-4" />
               </span>
               <TiltCard max={5} className="rounded-3xl border bg-card p-6">
                 <div className="tilt-pop-sm flex flex-wrap items-baseline justify-between gap-2">
                   <h3 className="text-lg font-semibold">{job.role[locale]}</h3>
-                  <span className="rounded-full bg-brand-soft px-3 py-0.5 text-sm font-medium text-brand">{job.period}</span>
+                  <span className="rounded-full bg-brand-soft px-3 py-0.5 text-sm font-medium text-brand">{job.period[locale]}</span>
                 </div>
                 <p className="text-sm text-muted-foreground">
                   {job.company} · <em>{job.contract[locale]}</em>
                 </p>
-                <ul className="mt-4 space-y-1.5 text-sm">
-                  {job.points[locale].map((pt) => (
-                    <li key={pt} className="flex gap-2.5">
-                      <span className="mt-2 size-1.5 shrink-0 rounded-full bg-brand" />
-                      {pt}
-                    </li>
-                  ))}
-                </ul>
+                {job.points[locale].length > 0 && (
+                  <ul className="mt-4 space-y-1.5 text-sm">
+                    {job.points[locale].map((pt) => (
+                      <li key={pt} className="flex gap-2.5">
+                        <span className="mt-2 size-1.5 shrink-0 rounded-full bg-brand" />
+                        {pt}
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </TiltCard>
             </Reveal>
           ))}

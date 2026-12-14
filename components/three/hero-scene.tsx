@@ -4,7 +4,7 @@ import { Suspense, useRef } from "react";
 import * as THREE from "three";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Environment, Float, Lightformer, Sparkles, useTexture } from "@react-three/drei";
-import { HOME_PHOTO_URL } from "@/lib/site";
+import { PHOTO_URL } from "@/lib/site";
 
 const BRAND_1 = "#bd34fe";
 const BRAND_2 = "#41d1ff";
@@ -23,7 +23,7 @@ function PointerRig({ children }: { children: React.ReactNode }) {
 
 /** Photo ronde, cerclée d'un anneau brillant, qui fait toujours face au visiteur. */
 function Portrait() {
-  const texture = useTexture(HOME_PHOTO_URL);
+  const texture = useTexture(PHOTO_URL);
   texture.colorSpace = THREE.SRGBColorSpace;
   texture.anisotropy = 8;
   return (

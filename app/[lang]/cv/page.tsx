@@ -82,20 +82,22 @@ export default async function CvPage() {
           <CvTitle>{c.experience}</CvTitle>
           <ol className="relative space-y-5 border-l-2 border-[#24124d]/70 pl-5">
             {CV.experience.map((job) => (
-              <li key={job.period} className="relative">
+              <li key={job.period.en} className="relative">
                 <span className="absolute -left-[27px] top-1.5 size-3 rounded-full bg-gradient-to-br from-brand-1 to-brand-2 ring-4 ring-white" />
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <h3 className="font-semibold text-zinc-800">{job.role[locale]}</h3>
-                  <span className="text-[13px] text-zinc-500">{job.period}</span>
+                  <span className="text-[13px] text-zinc-500">{job.period[locale]}</span>
                 </div>
                 <p className="text-[13px] text-zinc-500">
                   {job.company} · <em>{job.contract[locale]}</em>
                 </p>
-                <ul className="mt-1.5 list-disc space-y-0.5 pl-4 text-[13px] text-zinc-600 marker:text-brand">
-                  {job.points[locale].map((pt) => (
-                    <li key={pt}>{pt}</li>
-                  ))}
-                </ul>
+                {job.points[locale].length > 0 && (
+                  <ul className="mt-1.5 list-disc space-y-0.5 pl-4 text-[13px] text-zinc-600 marker:text-brand">
+                    {job.points[locale].map((pt) => (
+                      <li key={pt}>{pt}</li>
+                    ))}
+                  </ul>
+                )}
               </li>
             ))}
           </ol>
