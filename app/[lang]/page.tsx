@@ -22,7 +22,7 @@ import { TiltCard } from "@/components/tilt-card";
 import { Reveal } from "@/components/reveal";
 import { ContactForm } from "@/components/contact-form";
 import { getNavigation } from "@/lib/wiki";
-import { SAV_URL, SOCIAL_LINKS, SOCIAL_ORDER, externalProps } from "@/lib/site";
+import { SAV_URL, SHOW_PROJECTS, SOCIAL_LINKS, SOCIAL_ORDER, externalProps } from "@/lib/site";
 import { format } from "@/lib/i18n/dictionaries";
 import { getI18n } from "@/lib/i18n/server";
 
@@ -70,13 +70,15 @@ export default async function HomePage() {
                 <HeartHandshake className="relative size-4" />
                 <span className="relative">{h.ctaPrimary}</span>
               </a>
-              <Link
-                href="/portfolio"
-                className="glass group inline-flex h-12 items-center gap-2 rounded-xl border px-6 text-sm font-medium transition hover:-translate-y-0.5 hover:border-brand/40"
-              >
-                {h.ctaSecondary}
-                <ArrowRight className="size-4 transition group-hover:translate-x-0.5" />
-              </Link>
+              {SHOW_PROJECTS && (
+                <Link
+                  href="/portfolio"
+                  className="glass group inline-flex h-12 items-center gap-2 rounded-xl border px-6 text-sm font-medium transition hover:-translate-y-0.5 hover:border-brand/40"
+                >
+                  {h.ctaSecondary}
+                  <ArrowRight className="size-4 transition group-hover:translate-x-0.5" />
+                </Link>
+              )}
             </div>
 
             <ul className="mt-10 space-y-2.5">

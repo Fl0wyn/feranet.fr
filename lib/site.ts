@@ -28,3 +28,6 @@ export const formatSiret = (siret: string) => siret.replace(/^(\d{3})(\d{3})(\d{
 
 // Photo de profil GitHub (CORS autorisé) : scène 3D de l'accueil, portfolio et CV.
 export const PHOTO_URL = "https://avatars.githubusercontent.com/u/50771957?s=512&v=4";
+
+/** Réalisations (section du portfolio, compteur et bouton de l'accueil) masquées pour le moment : repasser à true pour les réafficher. */
+export const SHOW_PROJECTS = false;
