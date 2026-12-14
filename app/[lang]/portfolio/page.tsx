@@ -9,6 +9,9 @@ import { CV, PROJECTS } from "@/lib/cv";
 import { PHOTO_URL, SOCIAL_LINKS, SOCIAL_ORDER, externalProps } from "@/lib/site";
 import { getI18n } from "@/lib/i18n/server";
 
+// Section « Quelques réalisations » masquée pour le moment : repasser à true pour la réafficher.
+const SHOW_PROJECTS = false;
+
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getI18n();
   return { title: t.portfolio.metaTitle, description: t.portfolio.metaDescription };
@@ -70,7 +73,7 @@ export default async function PortfolioPage() {
               {[
                 [`${CV.yearsOfExperience}`, p.years],
                 [`${CV.experience.length}`, p.roles],
-                [`${PROJECTS.length}`, p.projectsCount],
+                ...(SHOW_PROJECTS ? [[`${PROJECTS.length}`, p.projectsCount]] : []),
               ].map(([value, label]) => (
                 <div key={label} className="border-l border-brand/30 pl-3">
                   <dd className="text-3xl font-semibold tabular-nums">{value}</dd>
@@ -162,12 +165,14 @@ export default async function PortfolioPage() {
       </section>
 
       {/* ---------- Projets ---------- */}
-      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6">
-        <SectionTitle eyebrow={p.projectsEyebrow} title={p.projectsTitle} lead={p.projectsLead} />
-        <div className="mt-10">
-          <ProjectsGrid projects={PROJECTS} />
-        </div>
-      </section>
+      {SHOW_PROJECTS && (
+        <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6">
+          <SectionTitle eyebrow={p.projectsEyebrow} title={p.projectsTitle} lead={p.projectsLead} />
+          <div className="mt-10">
+            <ProjectsGrid projects={PROJECTS} />
+          </div>
+        </section>
+      )}
 
       {/* ---------- Contact ---------- */}
       <section className="mx-auto max-w-7xl px-4 pb-28 sm:px-6">
